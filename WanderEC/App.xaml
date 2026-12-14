@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+             x:Class="WanderEC.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Paleta oficial de Wander EC -->
+            <Color x:Key="AzulAndino">#AFCBE3</Color>
+            <Color x:Key="VerdeEsmeralda">#B8D8C2</Color>
+            <Color x:Key="GrisSuave">#F8F5F9</Color>
+            <Color x:Key="Blanco">#FFFFFF</Color>
+            <Color x:Key="TextoOscuro">#514B59</Color>
+            <Color x:Key="TextoSecundario">#827B89</Color>
+            <Color x:Key="BordeSuave">#E5DDE8</Color>
+            <Color x:Key="RojoError">#C98282</Color>
+
+            <!-- Estilo base para páginas -->
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor" Value="{StaticResource GrisSuave}" />
+            </Style>
+
+            <!-- Estilo reutilizable para tarjetas -->
+            <Style x:Key="TarjetaEstilo" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Blanco}" />
+                <Setter Property="Stroke" Value="{StaticResource BordeSuave}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="18" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+            </Style>
+
+            <!-- Estilo reutilizable para campos de entrada -->
+            <Style x:Key="EntradaEstilo" TargetType="Entry">
+                <Setter Property="BackgroundColor" Value="{StaticResource GrisSuave}" />
+                <Setter Property="TextColor" Value="{StaticResource TextoOscuro}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextoSecundario}" />
+                <Setter Property="HeightRequest" Value="44" />
+            </Style>
+
+            <!-- Botón principal en Azul Andino -->
+            <Style x:Key="BotonPrimario" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource AzulAndino}" />
+                <Setter Property="TextColor" Value="{StaticResource TextoOscuro}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="HeightRequest" Value="46" />
+                <Setter Property="Padding" Value="16,0" />
+            </Style>
+
+            <!-- Botón secundario en Verde Esmeralda -->
+            <Style x:Key="BotonSecundario" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource VerdeEsmeralda}" />
+                <Setter Property="TextColor" Value="{StaticResource TextoOscuro}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="HeightRequest" Value="46" />
+                <Setter Property="Padding" Value="16,0" />
+            </Style>
+
+            <!-- Títulos de sección -->
+            <Style x:Key="TituloSeccion" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextoOscuro}" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+             x:Class="WanderEC.LoginPage"
+
+             Title="Wander EC - Iniciar Sesión"
+
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+
+                             Spacing="20"
+
+                             VerticalOptions="Center"
+
+                             HorizontalOptions="Center"
+
+                             MaximumWidthRequest="440">
+
+            <!-- Encabezado de marca -->
+            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                <Label Text="WANDER EC"
+
+                       FontSize="30"
+
+                       FontAttributes="Bold"
+
+                       TextColor="{StaticResource AzulAndino}"
+
+                       HorizontalOptions="Center" />
+                <Label Text="Explora Costa, Sierra, Oriente y Galápagos"
+
+                       FontSize="14"
+
+                       TextColor="{StaticResource TextoSecundario}"
+
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Formulario de autenticación -->
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Acceso al sistema"
+
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <Label Text="Usuario"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtUsuario"
+
+                           Placeholder="Ingrese su usuario (ej. admin)"
+
+                           Style="{StaticResource EntradaEstilo}"
+
+                           ReturnType="Next" />
+
+                    <Label Text="Contraseña"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtContrasena"
+
+                           Placeholder="Ingrese su contraseña"
+
+                           IsPassword="True"
+
+                           Style="{StaticResource EntradaEstilo}"
+
+                           ReturnType="Go"
+
+                           Completed="OnIniciarSesionClicked" />
+
+                    <!-- Mensaje de error visible solo cuando fallan credenciales o validación -->
+                    <Label x:Name="LblMensajeError"
+
+                           TextColor="{StaticResource RojoError}"
+
+                           FontSize="13"
+
+                           IsVisible="False" />
+
+                    <Button x:Name="BtnIniciarSesion"
+
+                            Text="Iniciar sesión"
+
+                            Style="{StaticResource BotonPrimario}"
+
+                            Clicked="OnIniciarSesionClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Ayuda visual para pruebas estudiantiles -->
+            <Label Text="Credencial inicial: admin / Admin123"
+
+                   FontSize="12"
+
+                   TextColor="{StaticResource TextoSecundario}"
+
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+ 

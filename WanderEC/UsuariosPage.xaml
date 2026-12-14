@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+             x:Class="WanderEC.UsuariosPage"
+
+             Title="Módulo de Usuarios">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+
+                             Spacing="16"
+
+                             MaximumWidthRequest="820"
+
+                             HorizontalOptions="Center">
+
+            <!-- Formulario para crear o editar un usuario -->
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="LblTituloFormulario"
+
+                           Text="Nuevo usuario"
+
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <Label Text="Nombre completo *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtNombre"
+
+                           Placeholder="Ej. Valeria Paredes"
+
+                           Style="{StaticResource EntradaEstilo}" />
+
+                    <Label Text="Correo electrónico *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtCorreo"
+
+                           Placeholder="Ej. valeria@wanderec.ec"
+
+                           Keyboard="Email"
+
+                           Style="{StaticResource EntradaEstilo}" />
+
+                    <Label x:Name="LblEtiquetaContrasena"
+
+                           Text="Contraseña *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtContrasena"
+
+                           Placeholder="Mínimo 6 caracteres"
+
+                           IsPassword="True"
+
+                           Style="{StaticResource EntradaEstilo}" />
+
+                    <!-- Switch para marcar si el usuario está activo -->
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Switch x:Name="SwActivo"
+
+                                IsToggled="True"
+
+                                OnColor="{StaticResource VerdeEsmeralda}" />
+                        <Label Text="Usuario activo"
+
+                               VerticalOptions="Center"
+
+                               TextColor="{StaticResource TextoOscuro}" />
+                    </HorizontalStackLayout>
+
+                    <!-- Botones de guardar y limpiar/cancelar edición -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+
+                                x:Name="BtnGuardar"
+
+                                Text="Guardar"
+
+                                Style="{StaticResource BotonPrimario}"
+
+                                Clicked="OnGuardarClicked" />
+
+                        <Button Grid.Column="1"
+
+                                x:Name="BtnLimpiar"
+
+                                Text="Limpiar"
+
+                                BackgroundColor="{StaticResource TextoSecundario}"
+
+                                TextColor="{StaticResource Blanco}"
+
+                                FontAttributes="Bold"
+
+                                CornerRadius="8"
+
+                                HeightRequest="46"
+
+                                Clicked="OnLimpiarClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Buscador y listado de usuarios -->
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Usuarios registrados"
+
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <!-- Barra de búsqueda por nombre o correo -->
+                    <SearchBar x:Name="SbBuscar"
+
+                               Placeholder="Buscar por nombre o correo..."
+
+                               TextChanged="OnBuscarTextChanged" />
+
+                    <CollectionView x:Name="CvUsuarios"
+
+                                    SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Label Text="No hay usuarios que coincidan con la búsqueda."
+
+                                   TextColor="{StaticResource TextoSecundario}"
+
+                                   HorizontalOptions="Center"
+
+                                   Margin="16" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,6"
+
+                                        Padding="14"
+
+                                        BackgroundColor="{StaticResource GrisSuave}"
+
+                                        Stroke="{StaticResource BordeSuave}"
+
+                                        StrokeThickness="1"
+
+                                        StrokeShape="RoundRectangle 10">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="{Binding Nombre}"
+
+                                               FontSize="16"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource TextoOscuro}" />
+
+                                        <Label Text="{Binding Correo}"
+
+                                               FontSize="13"
+
+                                               TextColor="{StaticResource TextoSecundario}" />
+
+                                        <Label FontSize="12"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource VerdeEsmeralda}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label"
+
+                                                             Binding="{Binding Activo}"
+
+                                                             Value="False">
+                                                    <Setter Property="Text" Value="Estado: Inactivo" />
+                                                    <Setter Property="TextColor" Value="{StaticResource TextoSecundario}" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label"
+
+                                                             Binding="{Binding Activo}"
+
+                                                             Value="True">
+                                                    <Setter Property="Text" Value="Estado: Activo" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+
+                                        <!-- Acciones de editar y eliminar por fila -->
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                                            <Button Grid.Column="0"
+
+                                                    Text="Editar"
+
+                                                    Style="{StaticResource BotonSecundario}"
+
+                                                    HeightRequest="38"
+
+                                                    CommandParameter="{Binding .}"
+
+                                                    Clicked="OnEditarClicked" />
+
+                                            <Button Grid.Column="1"
+
+                                                    Text="Eliminar"
+
+                                                    BackgroundColor="#C62828"
+
+                                                    TextColor="{StaticResource Blanco}"
+
+                                                    FontAttributes="Bold"
+
+                                                    CornerRadius="8"
+
+                                                    HeightRequest="38"
+
+                                                    CommandParameter="{Binding .}"
+
+                                                    Clicked="OnEliminarClicked" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+             x:Class="WanderEC.MainPage"
+
+             Title="Wander EC - Panel Principal">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+
+                             Spacing="20"
+
+                             MaximumWidthRequest="760"
+
+                             HorizontalOptions="Center">
+
+            <!-- Tarjeta de bienvenida -->
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="LblSaludo"
+
+                           Text="¡Hola, usuario!"
+
+                           Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Selecciona un módulo para gestionar la información turística de Wander EC."
+
+                           FontSize="14"
+
+                           TextColor="{StaticResource TextoSecundario}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botones de los 4 módulos solicitados -->
+            <Grid ColumnDefinitions="*,*"
+
+                  RowDefinitions="Auto,Auto"
+
+                  ColumnSpacing="14"
+
+                  RowSpacing="14">
+
+                <Button Grid.Row="0" Grid.Column="0"
+
+                        Text="Usuarios"
+
+                        Style="{StaticResource BotonPrimario}"
+
+                        Clicked="OnAbrirUsuariosClicked" />
+
+                <Button Grid.Row="0" Grid.Column="1"
+
+                        Text="Destinos"
+
+                        Style="{StaticResource BotonSecundario}"
+
+                        Clicked="OnAbrirDestinosClicked" />
+
+                <Button Grid.Row="1" Grid.Column="0"
+
+                        Text="Reservas"
+
+                        Style="{StaticResource BotonSecundario}"
+
+                        Clicked="OnAbrirReservasClicked" />
+
+                <Button Grid.Row="1" Grid.Column="1"
+
+                        Text="Cotizaciones"
+
+                        Style="{StaticResource BotonPrimario}"
+
+                        Clicked="OnAbrirCotizacionesClicked" />
+            </Grid>
+
+            <!-- Cierre de sesión -->
+            <Button Text="Cerrar sesión"
+
+                    BackgroundColor="{StaticResource RojoError}"
+
+                    TextColor="{StaticResource Blanco}"
+
+                    FontAttributes="Bold"
+
+                    CornerRadius="8"
+
+                    HeightRequest="44"
+
+                    Clicked="OnCerrarSesionClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+ 

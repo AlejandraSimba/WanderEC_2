@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+             x:Class="WanderEC.DestinosPage"
+
+             Title="Módulo de Destinos">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+
+                             Spacing="16"
+
+                             MaximumWidthRequest="820"
+
+                             HorizontalOptions="Center">
+
+            <!-- Formulario para crear o editar un destino -->
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="LblTituloFormulario"
+
+                           Text="Nuevo destino"
+
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <Label Text="Nombre del destino *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtNombre"
+
+                           Placeholder="Ej. Quilotoa"
+
+                           Style="{StaticResource EntradaEstilo}" />
+
+                    <Label Text="Región *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Picker x:Name="PkrRegion"
+
+                            Title="Seleccione una región"
+
+                            BackgroundColor="{StaticResource GrisSuave}"
+
+                            TextColor="{StaticResource TextoOscuro}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Costa</x:String>
+                                <x:String>Sierra</x:String>
+                                <x:String>Oriente</x:String>
+                                <x:String>Galápagos</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Label Text="Descripción *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Editor x:Name="EdtDescripcion"
+
+                            Placeholder="Describe los atractivos principales del destino..."
+
+                            AutoSize="TextChanges"
+
+                            MinimumHeightRequest="70"
+
+                            BackgroundColor="{StaticResource GrisSuave}"
+
+                            TextColor="{StaticResource TextoOscuro}" />
+
+                    <Label Text="Precio base por día y persona (USD) *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtPrecioBase"
+
+                           Placeholder="Ej. 75.00"
+
+                           Keyboard="Numeric"
+
+                           Style="{StaticResource EntradaEstilo}" />
+
+                    <!-- Indica si el destino tiene enfoque de ecoturismo -->
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Switch x:Name="SwEcoturismo"
+
+                                IsToggled="True"
+
+                                OnColor="{StaticResource VerdeEsmeralda}" />
+                        <Label Text="Ecoturismo (bajo impacto ambiental)"
+
+                               VerticalOptions="Center"
+
+                               TextColor="{StaticResource TextoOscuro}" />
+                    </HorizontalStackLayout>
+
+                    <!-- Botones de guardar y limpiar -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+
+                                x:Name="BtnGuardar"
+
+                                Text="Guardar"
+
+                                Style="{StaticResource BotonPrimario}"
+
+                                Clicked="OnGuardarClicked" />
+
+                        <Button Grid.Column="1"
+
+                                x:Name="BtnLimpiar"
+
+                                Text="Limpiar"
+
+                                BackgroundColor="{StaticResource TextoSecundario}"
+
+                                TextColor="{StaticResource Blanco}"
+
+                                FontAttributes="Bold"
+
+                                CornerRadius="8"
+
+                                HeightRequest="46"
+
+                                Clicked="OnLimpiarClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Buscador y listado de destinos -->
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Destinos disponibles"
+
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <SearchBar x:Name="SbBuscar"
+
+                               Placeholder="Buscar por nombre, región o descripción..."
+
+                               TextChanged="OnBuscarTextChanged" />
+
+                    <CollectionView x:Name="CvDestinos"
+
+                                    SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Label Text="No se encontraron destinos con ese criterio."
+
+                                   TextColor="{StaticResource TextoSecundario}"
+
+                                   HorizontalOptions="Center"
+
+                                   Margin="16" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,6"
+
+                                        Padding="14"
+
+                                        BackgroundColor="{StaticResource GrisSuave}"
+
+                                        Stroke="{StaticResource BordeSuave}"
+
+                                        StrokeThickness="1"
+
+                                        StrokeShape="RoundRectangle 10">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="{Binding Nombre}"
+
+                                               FontSize="16"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource TextoOscuro}" />
+
+                                        <Label Text="{Binding Region, StringFormat='Región: {0}'}"
+
+                                               FontSize="13"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource AzulAndino}" />
+
+                                        <Label Text="{Binding Descripcion}"
+
+                                               FontSize="13"
+
+                                               TextColor="{StaticResource TextoSecundario}" />
+
+                                        <Label Text="{Binding PrecioBase, StringFormat='Precio base: ${0:F2} / día / persona'}"
+
+                                               FontSize="14"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource TextoOscuro}" />
+
+                                        <Label FontSize="12"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource VerdeEsmeralda}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label"
+
+                                                             Binding="{Binding Ecoturismo}"
+
+                                                             Value="True">
+                                                    <Setter Property="Text" Value="Ecoturismo: Sí" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label"
+
+                                                             Binding="{Binding Ecoturismo}"
+
+                                                             Value="False">
+                                                    <Setter Property="Text" Value="Ecoturismo: No" />
+                                                    <Setter Property="TextColor" Value="{StaticResource TextoSecundario}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                            <Button Grid.Column="0"
+
+                                                    Text="Editar"
+
+                                                    Style="{StaticResource BotonSecundario}"
+
+                                                    HeightRequest="38"
+
+                                                    CommandParameter="{Binding .}"
+
+                                                    Clicked="OnEditarClicked" />
+
+                                            <Button Grid.Column="1"
+
+                                                    Text="Eliminar"
+
+                                                    BackgroundColor="#C62828"
+
+                                                    TextColor="{StaticResource Blanco}"
+
+                                                    FontAttributes="Bold"
+
+                                                    CornerRadius="8"
+
+                                                    HeightRequest="38"
+
+                                                    CommandParameter="{Binding .}"
+
+                                                    Clicked="OnEliminarClicked" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

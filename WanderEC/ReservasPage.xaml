@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+             x:Class="WanderEC.ReservasPage"
+
+             Title="Módulo de Reservas">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+
+                             Spacing="16"
+
+                             MaximumWidthRequest="820"
+
+                             HorizontalOptions="Center">
+
+            <!-- Formulario para crear o editar una reserva -->
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="LblTituloFormulario"
+
+                           Text="Nueva reserva"
+
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <Label Text="Destino turístico *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Picker x:Name="PkrDestino"
+
+                            Title="Seleccione un destino"
+
+                            BackgroundColor="{StaticResource GrisSuave}"
+
+                            TextColor="{StaticResource TextoOscuro}"
+
+                            SelectedIndexChanged="OnParametroCalculoChanged" />
+
+                    <Label Text="Tipo de paquete *"
+
+                           FontAttributes="Bold"
+
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Picker x:Name="PkrTipoPaquete"
+
+                            Title="Seleccione un paquete"
+
+                            BackgroundColor="{StaticResource GrisSuave}"
+
+                            TextColor="{StaticResource TextoOscuro}"
+
+                            SelectedIndexChanged="OnParametroCalculoChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Económico</x:String>
+                                <x:String>Equilibrado</x:String>
+                                <x:String>Sostenible</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Días (1 a 30) *"
+
+                                   FontAttributes="Bold"
+
+                                   TextColor="{StaticResource TextoOscuro}" />
+                            <Entry x:Name="TxtDias"
+
+                                   Placeholder="Ej. 3"
+
+                                   Keyboard="Numeric"
+
+                                   Style="{StaticResource EntradaEstilo}"
+
+                                   TextChanged="OnParametroCalculoChanged" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Personas (1 a 10) *"
+
+                                   FontAttributes="Bold"
+
+                                   TextColor="{StaticResource TextoOscuro}" />
+                            <Entry x:Name="TxtNumeroPersonas"
+
+                                   Placeholder="Ej. 2"
+
+                                   Keyboard="Numeric"
+
+                                   Style="{StaticResource EntradaEstilo}"
+
+                                   TextChanged="OnParametroCalculoChanged" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Fecha de salida *"
+
+                                   FontAttributes="Bold"
+
+                                   TextColor="{StaticResource TextoOscuro}" />
+                            <DatePicker x:Name="DpFechaInicio"
+
+                                        BackgroundColor="{StaticResource GrisSuave}"
+
+                                        TextColor="{StaticResource TextoOscuro}"
+
+                                        DateSelected="OnFechaInicioSelected" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Fecha de regreso estimada"
+
+                                   FontAttributes="Bold"
+
+                                   TextColor="{StaticResource TextoOscuro}" />
+                            <DatePicker x:Name="DpFechaRegreso"
+
+                                        BackgroundColor="{StaticResource GrisSuave}"
+
+                                        TextColor="{StaticResource TextoOscuro}"
+
+                                        DateSelected="OnFechaRegresoSelected" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Vista previa del total estimado -->
+                    <Border BackgroundColor="{StaticResource GrisSuave}"
+
+                            Stroke="{StaticResource VerdeEsmeralda}"
+
+                            StrokeThickness="1"
+
+                            Padding="12"
+
+                            StrokeShape="RoundRectangle 8">
+                        <Label x:Name="LblTotalEstimado"
+
+                               Text="Total estimado: $0.00"
+
+                               FontSize="16"
+
+                               FontAttributes="Bold"
+
+                               TextColor="{StaticResource AzulAndino}" />
+                    </Border>
+
+                    <!-- Botones de guardar y limpiar -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+
+                                x:Name="BtnGuardar"
+
+                                Text="Guardar"
+
+                                Style="{StaticResource BotonPrimario}"
+
+                                Clicked="OnGuardarClicked" />
+
+                        <Button Grid.Column="1"
+
+                                x:Name="BtnLimpiar"
+
+                                Text="Limpiar"
+
+                                BackgroundColor="{StaticResource TextoSecundario}"
+
+                                TextColor="{StaticResource Blanco}"
+
+                                FontAttributes="Bold"
+
+                                CornerRadius="8"
+
+                                HeightRequest="46"
+
+                                Clicked="OnLimpiarClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Buscador y listado de reservas -->
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Reservas registradas"
+
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <SearchBar x:Name="SbBuscar"
+
+                               Placeholder="Buscar por destino o tipo de paquete..."
+
+                               TextChanged="OnBuscarTextChanged" />
+
+                    <CollectionView x:Name="CvReservas"
+
+                                    SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Label Text="No hay reservas registradas."
+
+                                   TextColor="{StaticResource TextoSecundario}"
+
+                                   HorizontalOptions="Center"
+
+                                   Margin="16" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,6"
+
+                                        Padding="14"
+
+                                        BackgroundColor="{StaticResource GrisSuave}"
+
+                                        Stroke="{StaticResource BordeSuave}"
+
+                                        StrokeThickness="1"
+
+                                        StrokeShape="RoundRectangle 10">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="{Binding Destino}"
+
+                                               FontSize="16"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource TextoOscuro}" />
+
+                                        <Label Text="{Binding TipoPaquete, StringFormat='Paquete: {0}'}"
+
+                                               FontSize="13"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource VerdeEsmeralda}" />
+
+                                        <Label FontSize="13"
+
+                                               TextColor="{StaticResource TextoSecundario}">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="Duración: {0} día(s) · Viajeros: {1} persona(s)">
+                                                    <Binding Path="Dias" />
+                                                    <Binding Path="NumeroPersonas" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+
+                                        <Label Text="{Binding FechaInicio, StringFormat='Fecha de inicio: {0:dd/MM/yyyy}'}"
+
+                                               FontSize="13"
+
+                                               TextColor="{StaticResource TextoOscuro}" />
+
+                                        <Label Text="{Binding FechaCreacion, StringFormat='Creada el: {0:dd/MM/yyyy HH:mm}'}"
+
+                                               FontSize="12"
+
+                                               TextColor="{StaticResource TextoSecundario}" />
+
+                                        <Label Text="{Binding TotalEstimado, StringFormat='Total estimado: ${0:F2}'}"
+
+                                               FontSize="15"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource AzulAndino}" />
+
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                            <Button Grid.Column="0"
+
+                                                    Text="Editar"
+
+                                                    Style="{StaticResource BotonSecundario}"
+
+                                                    HeightRequest="38"
+
+                                                    CommandParameter="{Binding .}"
+
+                                                    Clicked="OnEditarClicked" />
+
+                                            <Button Grid.Column="1"
+
+                                                    Text="Eliminar"
+
+                                                    BackgroundColor="#C62828"
+
+                                                    TextColor="{StaticResource Blanco}"
+
+                                                    FontAttributes="Bold"
+
+                                                    CornerRadius="8"
+
+                                                    HeightRequest="38"
+
+                                                    CommandParameter="{Binding .}"
+
+                                                    Clicked="OnEliminarClicked" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
