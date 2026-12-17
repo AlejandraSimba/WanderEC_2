@@ -1,5 +1,4 @@
-﻿
-namespace WanderEC;
+﻿namespace WanderEC;
 
 public partial class App : Application
 {
@@ -11,8 +10,8 @@ public partial class App : Application
     // En .NET MAUI moderno se crea la ventana y su página raíz mediante CreateWindow
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        // Iniciamos dentro de un NavigationPage para permitir navegación con PushAsync
-        var paginaInicial = new NavigationPage(new LoginPage())
+        // Iniciamos en la pantalla de selección de perfil dentro de un NavigationPage
+        var paginaInicial = new NavigationPage(new BienvenidaPage())
         {
             BarBackgroundColor = Color.FromArgb("#DCE9E2"),
             BarTextColor = Color.FromArgb("#514B59")

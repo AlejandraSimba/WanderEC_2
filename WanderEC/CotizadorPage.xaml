@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WanderEC.CotizadorPage"
+             Title="Cotizar mi viaje">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="14"
+                             MaximumWidthRequest="700">
+
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="¿A dónde quieres ir?"
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <Picker x:Name="PkrDestino"
+                            Title="Selecciona un destino" />
+
+                    <Entry x:Name="TxtDias"
+                           Placeholder="Días de viaje (1 a 30)"
+                           Keyboard="Numeric"
+                           Style="{StaticResource EntradaEstilo}" />
+
+                    <Entry x:Name="TxtViajeros"
+                           Placeholder="Número de viajeros (1 a 50)"
+                           Keyboard="Numeric"
+                           Style="{StaticResource EntradaEstilo}" />
+
+                    <Entry x:Name="TxtPresupuesto"
+                           Placeholder="Presupuesto total del grupo en $ (opcional)"
+                           Keyboard="Numeric"
+                           Style="{StaticResource EntradaEstilo}" />
+
+                    <Button x:Name="BtnCalcular"
+                            Text="Calcular paquetes"
+                            Style="{StaticResource BotonPrimario}"
+                            Clicked="OnCalcularClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Resultados: se muestran solo después de calcular -->
+            <VerticalStackLayout x:Name="PanelResultados" Spacing="12" IsVisible="False">
+
+                <Border Style="{StaticResource TarjetaEstilo}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Económico"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" />
+                        <Label Text="La opción más económica."
+                               FontSize="13"
+                               TextColor="{StaticResource TextoSecundario}" />
+                        <Label x:Name="LblTotalEconomico"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" />
+                        <Label x:Name="LblEstadoEconomico"
+                               FontSize="12"
+                               IsVisible="False" />
+                        <Button x:Name="BtnGuardarEconomico"
+                                Text="Guardar este paquete"
+                                Style="{StaticResource BotonPrimario}"
+                                CommandParameter="Económico"
+                                Clicked="OnGuardarPaqueteClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource TarjetaEstilo}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Equilibrado"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" />
+                        <Label Text="Balance entre precio y comodidad."
+                               FontSize="13"
+                               TextColor="{StaticResource TextoSecundario}" />
+                        <Label x:Name="LblTotalEquilibrado"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" />
+                        <Label x:Name="LblEstadoEquilibrado"
+                               FontSize="12"
+                               IsVisible="False" />
+                        <Button x:Name="BtnGuardarEquilibrado"
+                                Text="Guardar este paquete"
+                                Style="{StaticResource BotonPrimario}"
+                                CommandParameter="Equilibrado"
+                                Clicked="OnGuardarPaqueteClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource TarjetaEstilo}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="🌿 Sostenible"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" />
+                        <Label Text="Prioriza opciones de menor impacto ambiental."
+                               FontSize="13"
+                               TextColor="{StaticResource TextoSecundario}" />
+                        <Label x:Name="LblTotalSostenible"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" />
+                        <Label x:Name="LblEstadoSostenible"
+                               FontSize="12"
+                               IsVisible="False" />
+                        <Button x:Name="BtnGuardarSostenible"
+                                Text="Guardar este paquete"
+                                Style="{StaticResource BotonPrimario}"
+                                CommandParameter="Sostenible"
+                                Clicked="OnGuardarPaqueteClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

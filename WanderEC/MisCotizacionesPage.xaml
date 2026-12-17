@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WanderEC.MisCotizacionesPage"
+             Title="Mis cotizaciones">
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="20"
+          RowSpacing="12"
+          MaximumWidthRequest="700">
+
+        <Border Grid.Row="0" Style="{StaticResource TarjetaEstilo}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Fecha de inicio de tu viaje"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextoOscuro}" />
+                <DatePicker x:Name="DpFechaInicio" />
+                <Label Text="Se usará esta fecha cuando reserves una cotización."
+                       FontSize="12"
+                       TextColor="{StaticResource TextoSecundario}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView x:Name="CvCotizaciones"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Aún no tienes cotizaciones guardadas."
+                       HorizontalOptions="Center"
+                       TextColor="{StaticResource TextoSecundario}"
+                       Margin="16" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource TarjetaEstilo}" Margin="0,0,0,12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Destino}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextoOscuro}" />
+                            <Label Text="{Binding TipoPaquete, StringFormat='Paquete: {0}'}"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource VerdeEsmeralda}" />
+                            <Label FontSize="13"
+                                   TextColor="{StaticResource TextoSecundario}">
+                                <Label.Text>
+                                    <MultiBinding StringFormat="{}{0} día(s) · {1} viajero(s)">
+                                        <Binding Path="Dias" />
+                                        <Binding Path="Viajeros" />
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
+                            <Label Text="{Binding Total, StringFormat='Total: ${0:N2}'}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextoOscuro}" />
+                            <Button Text="Reservar"
+                                    Style="{StaticResource BotonPrimario}"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnReservarClicked" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

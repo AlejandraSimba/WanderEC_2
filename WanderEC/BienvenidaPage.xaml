@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WanderEC.BienvenidaPage"
+             Title="Wander EC"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="500" VerticalOptions="Center">
+
+            <Label Text="WANDER EC"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#6B8F7B"
+                   HorizontalOptions="Center" />
+            <Label Text="Explora Ecuador, vive experiencias."
+                   FontSize="14"
+                   TextColor="#514B59"
+                   HorizontalOptions="Center" />
+
+            <Label Text="¿Cómo deseas ingresar?"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#514B59"
+                   HorizontalOptions="Center"
+                   Margin="0,24,0,0" />
+            <Label Text="Selecciona tu tipo de acceso"
+                   FontSize="12"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+
+            <Button x:Name="BtnAdministrador"
+                    Text="Administrador"
+                    BackgroundColor="#E4E9F5"
+                    TextColor="#514B59"
+                    HeightRequest="60"
+                    CornerRadius="12"
+                    Clicked="OnAdministradorClicked" />
+
+            <Button x:Name="BtnTurista"
+                    Text="Turista"
+                    BackgroundColor="#DCE9E2"
+                    TextColor="#514B59"
+                    HeightRequest="60"
+                    CornerRadius="12"
+                    Clicked="OnTuristaClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

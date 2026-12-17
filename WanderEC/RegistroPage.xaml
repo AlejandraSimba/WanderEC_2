@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WanderEC.RegistroPage"
+             Title="Crear cuenta de turista">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             MaximumWidthRequest="440">
+
+            <Border Style="{StaticResource TarjetaEstilo}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Crea tu cuenta"
+                           Style="{StaticResource TituloSeccion}" />
+
+                    <Label Text="Nombre completo"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtNombre"
+                           Placeholder="Ej. María Pérez"
+                           Style="{StaticResource EntradaEstilo}"
+                           ReturnType="Next" />
+
+                    <Label Text="Correo"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtCorreo"
+                           Placeholder="Ej. maria@correo.com"
+                           Keyboard="Email"
+                           Style="{StaticResource EntradaEstilo}"
+                           ReturnType="Next" />
+
+                    <Label Text="Teléfono"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtTelefono"
+                           Placeholder="Ej. 0991234567"
+                           Keyboard="Telephone"
+                           Style="{StaticResource EntradaEstilo}"
+                           ReturnType="Next" />
+
+                    <Label Text="Usuario"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtUsuario"
+                           Placeholder="Elige tu nombre de usuario"
+                           Style="{StaticResource EntradaEstilo}"
+                           ReturnType="Next" />
+
+                    <Label Text="Contraseña"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtContrasena"
+                           Placeholder="Mínimo 6 caracteres"
+                           IsPassword="True"
+                           Style="{StaticResource EntradaEstilo}"
+                           ReturnType="Next" />
+
+                    <Label Text="Confirmar contraseña"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextoOscuro}" />
+                    <Entry x:Name="TxtConfirmar"
+                           Placeholder="Repite tu contraseña"
+                           IsPassword="True"
+                           Style="{StaticResource EntradaEstilo}"
+                           ReturnType="Go"
+                           Completed="OnRegistrarClicked" />
+
+                    <Label x:Name="LblMensajeError"
+                           TextColor="{StaticResource RojoError}"
+                           FontSize="13"
+                           IsVisible="False" />
+
+                    <Button x:Name="BtnRegistrar"
+                            Text="Registrarme"
+                            Style="{StaticResource BotonPrimario}"
+                            Clicked="OnRegistrarClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

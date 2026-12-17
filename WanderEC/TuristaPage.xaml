@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WanderEC.TuristaPage"
+             Title="Explorar destinos">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Cerrar sesión" Clicked="OnCerrarSesionClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          Padding="20"
+          RowSpacing="12"
+          MaximumWidthRequest="700">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label x:Name="LblBienvenida"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextoOscuro}" />
+            <Label Text="Explora Ecuador, vive experiencias."
+                   FontSize="14"
+                   TextColor="{StaticResource TextoSecundario}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0"
+                    Text="Cotizar mi viaje"
+                    Style="{StaticResource BotonPrimario}"
+                    Clicked="OnCotizarClicked" />
+            <Button Grid.Column="1"
+                    Text="Mis cotizaciones"
+                    Style="{StaticResource BotonSecundario}"
+                    Clicked="OnMisCotizacionesClicked" />
+        </Grid>
+
+        <Picker x:Name="PkRegion"
+                Grid.Row="2"
+                Title="Filtrar por región"
+                SelectedIndexChanged="OnRegionChanged" />
+
+        <CollectionView x:Name="CvDestinos" Grid.Row="3">
+            <CollectionView.EmptyView>
+                <Label Text="No hay destinos en esta región."
+                       HorizontalOptions="Center"
+                       TextColor="{StaticResource TextoSecundario}" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource TarjetaEstilo}" Margin="0,0,0,12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Nombre}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextoOscuro}" />
+                            <Label Text="{Binding Region}"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource AzulAndino}" />
+                            <Label Text="{Binding Descripcion}"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextoSecundario}" />
+                            <Label Text="{Binding PrecioBase, StringFormat='Desde ${0:N2} por día por persona'}"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextoOscuro}" />
+                            <Label Text="🌿 Ecoturismo"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextoSecundario}"
+                                   IsVisible="{Binding Ecoturismo}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

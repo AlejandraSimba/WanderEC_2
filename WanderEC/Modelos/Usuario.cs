@@ -17,4 +17,7 @@ public class Usuario
     // Almacena el hash PBKDF2 y la sal separados por punto (nunca texto plano)
     [NotNull]
     public string ContrasenaHash { get; set; } = string.Empty;
+
+    // Define el perfil: "Administrador" o "Turista"
+    public string Rol { get; set; } = "Turista";
 }

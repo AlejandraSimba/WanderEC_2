@@ -20,4 +20,10 @@ public class UsuariosModel
     public string Contrasena { get; set; } = string.Empty;
 
     public bool Activo { get; set; } = true;
+
+    // Teléfono de contacto del cliente
+    public string Telefono { get; set; } = string.Empty;
+
+    // Nombre de acceso con el que inicia sesión; enlaza este registro con la tabla Usuario
+    public string NombreUsuario { get; set; } = string.Empty;
 }

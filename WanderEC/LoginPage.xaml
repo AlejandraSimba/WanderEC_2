@@ -7,7 +7,7 @@
 
              Title="Wander EC - Iniciar Sesión"
 
-             NavigationPage.HasNavigationBar="False">
+             NavigationPage.HasNavigationBar="True">
 
     <ScrollView>
         <VerticalStackLayout Padding="24"
@@ -54,7 +54,7 @@
                            TextColor="{StaticResource TextoOscuro}" />
                     <Entry x:Name="TxtUsuario"
 
-                           Placeholder="Ingrese su usuario (ej. admin)"
+                           Placeholder="Ingrese su usuario"
 
                            Style="{StaticResource EntradaEstilo}"
 
@@ -93,18 +93,21 @@
                             Style="{StaticResource BotonPrimario}"
 
                             Clicked="OnIniciarSesionClicked" />
+
+                    <!-- Solo se muestra en el acceso de Turista -->
+                    <Button x:Name="BtnCrearCuenta"
+
+                            Text="¿No tienes cuenta? Crear cuenta"
+
+                            BackgroundColor="Transparent"
+
+                            TextColor="{StaticResource AzulAndino}"
+
+                            IsVisible="False"
+
+                            Clicked="OnCrearCuentaClicked" />
                 </VerticalStackLayout>
             </Border>
-
-            <!-- Ayuda visual para pruebas estudiantiles -->
-            <Label Text="Credencial inicial: admin / Admin123"
-
-                   FontSize="12"
-
-                   TextColor="{StaticResource TextoSecundario}"
-
-                   HorizontalOptions="Center" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
- 

@@ -217,6 +217,23 @@
 
                                                TextColor="{StaticResource TextoOscuro}" />
 
+                                        <!-- Datos del cliente que hizo la cotización -->
+                                        <Label Text="{Binding ClienteTexto}"
+
+                                               FontSize="13"
+
+                                               FontAttributes="Bold"
+
+                                               TextColor="{StaticResource TextoOscuro}" />
+
+                                        <Label Text="{Binding ContactoTexto}"
+
+                                               FontSize="12"
+
+                                               TextColor="{StaticResource TextoSecundario}"
+
+                                               IsVisible="{Binding TieneContacto}" />
+
                                         <Label Text="{Binding TipoPaquete, StringFormat='Paquete: {0}'}"
 
                                                FontSize="13"

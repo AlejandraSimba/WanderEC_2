@@ -1,17 +1,32 @@
-﻿
-using WanderEC.Datos;
+﻿using WanderEC.Datos;
 using WanderEC.Modelos;
 
 namespace WanderEC;
 
 public partial class LoginPage : ContentPage
 {
-    public LoginPage()
+    // Perfil elegido en la pantalla inicial: "Administrador", "Turista" o vacío (sin restricción)
+    private readonly string _perfil;
+
+    public LoginPage() : this(string.Empty)
     {
-        InitializeComponent();
     }
 
-    // Se ejecuta al inicializar la página para asegurar que la BD y el usuario admin existan
+    public LoginPage(string perfil)
+    {
+        InitializeComponent();
+        _perfil = perfil;
+
+        if (!string.IsNullOrEmpty(_perfil))
+        {
+            Title = $"Ingreso {_perfil}";
+        }
+
+        // Solo los turistas pueden crear su propia cuenta
+        BtnCrearCuenta.IsVisible = _perfil == "Turista";
+    }
+
+    // Se ejecuta al inicializar la página para asegurar que la BD y los usuarios existan
     protected override async void OnAppearing()
     {
         base.OnAppearing();
@@ -24,6 +39,11 @@ public partial class LoginPage : ContentPage
         {
             await DisplayAlertAsync("Error de base de datos", $"No se pudo preparar la base de datos: {ex.Message}", "Aceptar");
         }
+    }
+
+    private async void OnCrearCuentaClicked(object? sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new RegistroPage());
     }
 
     private async void OnIniciarSesionClicked(object? sender, EventArgs e)
@@ -61,10 +81,22 @@ public partial class LoginPage : ContentPage
                 return;
             }
 
+            // Si eligió un perfil, la cuenta debe pertenecer a ese perfil
+            if (!string.IsNullOrEmpty(_perfil) && usuarioEncontrado.Rol != _perfil)
+            {
+                MostrarError($"Esta cuenta no es de tipo {_perfil}.");
+                return;
+            }
+
+            // Según el rol, entra al panel de administrador o al espacio del turista
+            Page paginaInicial = usuarioEncontrado.Rol == "Administrador"
+                ? new MainPage(usuarioEncontrado.NombreUsuario)
+                : new TuristaPage(usuarioEncontrado.NombreUsuario);
+
             // Reemplazamos la página raíz de la ventana para impedir volver al Login con "Atrás"
             if (Window != null)
             {
-                var nuevaNavegacion = new NavigationPage(new MainPage(usuarioEncontrado.NombreUsuario))
+                var nuevaNavegacion = new NavigationPage(paginaInicial)
                 {
                     BarBackgroundColor = Color.FromArgb("#DCE9E2"),
                     BarTextColor = Color.FromArgb("#514B59")
